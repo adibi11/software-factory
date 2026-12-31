@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+config/*
+!config/config.example.yaml
+.factory/
+.env*
+*.sqlite*
+*.log
+worktrees/
+.DS_Store
+*.pem
+*.key

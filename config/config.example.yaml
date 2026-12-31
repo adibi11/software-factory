@@ -1,0 +1,20 @@
+live_enabled: false
+state_dir: ~/.local/state/software-factory
+poll_seconds: 15
+workers: 1
+timeout_seconds: 1800
+max_fix_attempts: 2
+model: gpt-5-codex
+reasoning_effort: medium
+agent_image: local/factory-codex:1
+repositories:
+  - name: example-owner/example-product
+    allowed_paths: ["src/*", "tests/*", "README.md"]
+    test_image: local/example-product-tests:1
+    validation:
+      build: ["python", "-m", "compileall", "-q", "src"]
+      lint: ["ruff", "check", "src", "tests"]
+      tests: ["python", "-m", "pytest", "-q"]
+    # Enable for a database product and add its actual commands in order.
+    # postgres_image: postgres:16-alpine
+    # Add migration, RLS (non-owner role), integration and concurrency checks under validation.
